@@ -5,7 +5,7 @@
 ## ตั้งค่า Firebase ใหม่
 
 1. ใน Firebase Console ของ `ud-shop-92a2f` กด **Add app → Web** และลงทะเบียนแอป
-2. คัดลอก `.env.example` เป็น `.env.local` แล้วนำค่า Firebase SDK config ของเว็บแอปใหม่มาใส่ให้ครบตามชื่อ `VITE_FIREBASE_*` (measurement ID เป็นตัวเลือก) ไฟล์ `.env.local` ไม่ถูก commit
+2. ค่า Firebase Web SDK ของ `ud-shop-92a2f` อยู่ใน `.env.production` แล้ว หากต้องการเปลี่ยนค่าเฉพาะเครื่อง ให้คัดลอก `.env.example` เป็น `.env.local` แล้วแก้ค่า ไฟล์ `.env.local` ไม่ถูก commit
 3. เปิดบริการ Authentication และ Cloud Firestore ตามที่เว็บใช้งาน สร้างบัญชีผู้ดูแลและตรวจสอบสิทธิ์ให้เหมาะสม
 4. ติดตั้งแพ็กเกจด้วย `npm ci` และ build ด้วย `npm run build` จากนั้นตรวจสอบก่อน deploy Firebase Hosting
 
