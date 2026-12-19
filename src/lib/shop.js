@@ -12,7 +12,6 @@ import {
   serverTimestamp
 } from 'firebase/firestore'
 import { db } from '../firebase'
-import { seedProducts } from '../data/seedProducts'
 
 // ---------- Products ----------
 
@@ -22,13 +21,11 @@ export function subscribeProducts(onData, onError) {
     col,
     (snap) => {
       const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
-      // Fall back to bundled seed catalog if the collection is empty.
-      onData(items.length ? items : seedProducts.map((p) => ({ id: String(p.productId), ...p })))
+      onData(items)
     },
     (err) => {
-      // Offline / rules / no-config: degrade gracefully to seed data.
-      console.warn('[shop] products listener error, using seed data:', err?.message)
-      onData(seedProducts.map((p) => ({ id: String(p.productId), ...p })))
+      console.warn('[shop] products listener error:', err?.message)
+      onData([])
       if (onError) onError(err)
     }
   )
