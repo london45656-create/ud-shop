@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /account
+
+Sitemap: https://ud-shop-92a2f.web.app/sitemap.xml
